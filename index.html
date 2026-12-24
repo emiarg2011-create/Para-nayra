@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emi t dice</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f8c6d8;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+    .caja {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+    #inicio {
+      background: #fff;
+      border: 3.5px dashed #6f4650;
+      border-radius: 24px;
+      padding: 36px 22px;
+      box-shadow: 0 10px 24px rgba(111, 70, 80, 0.16);
+    }
+    #inicio h1 {
+      font-size: 21px;
+      color: #6b3b4a;
+      margin-bottom: 22px;
+      line-height: 1.35;
+    }
+    #btnAbrir {
+      background: #f3a6be;
+      color: #5b3340;
+      border: 2.5px solid #6f4650;
+      padding: 13px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #carta {
+      display: none;
+      width: 100%;
+      position: relative;
+    }
+    #btnAudio {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      background: #f7cfd8;
+      color: #5b3340;
+      border: 2.5px solid #6f4650;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .marco-foto {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto -22px auto;
+      z-index: 3;
+      animation: flotar 2.8s ease-in-out infinite;
+    }
+    .burbuja {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      border: 3.5px dashed #6f4650;
+      border-radius: 26px;
+      padding: 28px 18px 22px;
+      height: 54vh;
+      overflow-y: auto;
+      text-align: left;
+      box-shadow: 0 12px 26px rgba(111, 70, 80, 0.18);
+    }
+    #texto {
+      font-size: 15px;
+      line-height: 1.68;
+      color: #5b3340;
+      white-space: pre-wrap;
+    }
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="caja">
+    <div id="inicio">
+      <h1>Hay alguien que quiere decirte algo</h1>
+      <button id="btnAbrir" type="button" onclick="abrirCarta()">Abrir mensaje</button>
+    </div>
+
+    <div id="carta">
+      <button id="btnAudio" type="button" onclick="toggleAudio()">🔊</button>
+
+      <div class="marco-foto">
+        <svg viewBox="0 0 430 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <path d="M180 185 Q236 164 290 135" fill="none" stroke="#6f4650" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M312 142 C250 110 230 44 274 16 C300 0 325 15 336 37 C347 15 372 0 398 16 C442 44 422 110 360 142 L336 158 Z" fill="#f4b7c9" stroke="#6f4650" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M326 155 L346 155 L342 167 L330 167 Z" fill="#f4b7c9" stroke="#6f4650" stroke-width="3.5"/>
+          <text x="336" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="24" fill="#fff6f9" stroke="#6f4650" stroke-width="4.5" paint-order="stroke">Emi t dice</text>
+          <path d="M32 168 L32 130 L58 124 L58 160" fill="none" stroke="#76c7ff" stroke-width="5.2" stroke-linecap="round"/>
+          <circle cx="25" cy="170" r="8.5" fill="#76c7ff"/>
+          <circle cx="51" cy="162" r="8.5" fill="#76c7ff"/>
+          <path d="M76 146 Q54 124 72 98 Q62 72 88 54 Q98 28 130 30 Q156 14 186 26 Q216 20 238 44 Q266 56 260 88 Q280 112 258 138 Q246 158 218 160 L96 160 Z" fill="#f9d8e1" stroke="#6f4650" stroke-width="4" stroke-linejoin="round"/>
+          <ellipse cx="76" cy="128" rx="16" ry="25" transform="rotate(14 76 128)" fill="#f9d8e1" stroke="#6f4650" stroke-width="3.6"/>
+          <ellipse cx="246" cy="128" rx="16" ry="25" transform="rotate(-14 246 128)" fill="#f9d8e1" stroke="#6f4650" stroke-width="3.6"/>
+          <path d="M106 108 C130 96 192 96 218 112 C230 129 224 156 202 166 C170 177 132 173 112 156 C101 142 101 122 106 108 Z" fill="#ffffff" stroke="#6f4650" stroke-width="3.5"/>
+          <g transform="translate(98, 80) rotate(-14)">
+            <path d="M-23 -11 L-4 -2 L-23 9 Z" fill="#f39ab6" stroke="#6f4650" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M23 -11 L4 -2 L23 9 Z" fill="#f39ab6" stroke="#6f4650" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle cx="0" cy="-1" r="9" fill="#f9d8e1" stroke="#6f4650" stroke-width="3.2"/>
+          </g>
+          <ellipse cx="132" cy="132" rx="8.5" ry="10.5" fill="#5b3b37"/>
+          <ellipse cx="190" cy="132" rx="8.5" ry="10.5" fill="#5b3b37"/>
+          <ellipse cx="161" cy="136" rx="8" ry="5.2" fill="#f6d869" stroke="#6f4650" stroke-width="2.5"/>
+          <path d="M152 148 Q161 158 170 148" fill="none" stroke="#5b3b37" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M108 172 Q160 162 212 172 L224 230 L96 230 Z" fill="#f9d8e1" stroke="#6f4650" stroke-width="4"/>
+          <circle cx="108" cy="198" r="15" fill="#f9d8e1" stroke="#6f4650" stroke-width="3.6"/>
+          <circle cx="212" cy="198" r="15" fill="#f9d8e1" stroke="#6f4650" stroke-width="3.6"/>
+          <ellipse cx="184" cy="198" rx="10.5" ry="13.5" fill="#ffffff" stroke="#6f4650" stroke-width="3.5"/>
+        </svg>
+      </div>
+
+      <div class="burbuja" id="burbuja">
+        <div id="texto"></div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgm" src="musica.mp3" loop preload="auto"></audio>
+
+  <script>
+    var mensaje = "Nunca me enamoré de lo superficial ni de lo que se ve por fuera, me enamoré de tus ojitos lindos de verdad, de tus mensajes que eran mi sonrisa cada mañana y de esa noche en que me enamoré que jamás voy a olvidar porque fuiste la chica de mis sueños y el amor de mi vida, aunque hoy me duela saber que no te supe valorar bien y que te fallé en todo cuando nunca te pude decir que cada día que estábamos juntos pensaba cómo entenderte y respetar todo lo que te gustaba, hasta empecé a leer esos animes que leías y aun así no me dijiste, cambié cada cosa de mí, cuidé cada palabra que te decía, entrenaba y hacía ejercicio pensando en algún día llevarte en mis brazos y darte todo mi amor, y siempre me dolió verte llorar y volver a hacerte llorar en ese bucle que me llenó de culpa, pero te amo cada día, te voy a recordar como el amor de mi vida porque fuiste y serás la primera, y acordate que aunque no estemos juntos siempre me voy a alegrar de tus metas cumplidas.\n\nFuiste la chica de mis sueños,\nel motivo de mi sonrisa al despertar,\nel eco de cada mensaje\nque me enseñó a desear.\n¿Cómo olvidar aquella noche\ndonde todo empezó a temblar?\n\nNo me fijé en lo de afuera,\nme importaba tu verdad;\nentrenaba el cuerpo pensando\nen poderte levantar,\nen cuidarte, en darte todo,\nen no volver a fallar.\n\nIntenté aprender tu mundo,\nleer lo que solías leer,\nmedir cada palabra mía\npara no herirte otra vez,\npero caímos en el círculo\nque me dolía entender.\n\nMe pesa haberte fallado,\nla culpa sabe a final,\nmas no te borro del pecho:\nfuiste el primer gran lugar\ndonde supe qué era amar.\n\nHoy ya no somos nosotros,\nno hay reclamo ni vaivén;\nsolo queda este cariño\nque te desea el bien,\ny el orgullo silencioso\nde aplaudirte cada logro también.";
+
+    var idx = 0;
+    var timer = null;
+    var yaAbrio = false;
+
+    function escribirRitmo() {
+      var burbuja = document.getElementById("burbuja");
+      var textoEl = document.getElementById("texto");
+      if (!burbuja || !textoEl) return;
+
+      if (idx < mensaje.length) {
+        var ch = mensaje.charAt(idx);
+        textoEl.textContent += ch;
+        idx++;
+
+        var objetivo = burbuja.scrollHeight - burbuja.clientHeight;
+        if (objetivo > 0) {
+          burbuja.scrollTop += (objetivo - burbuja.scrollTop) * 0.35;
+        }
+
+        var pausa = 24;
+        if (ch === "\n") pausa = 220;
+        else if (ch === "." || ch === "?" || ch === ";") pausa = 110;
+        else if (ch === ",") pausa = 55;
+
+        timer = setTimeout(escribirRitmo, pausa);
+      } else {
+        burbuja.scrollTop = burbuja.scrollHeight;
+      }
+    }
+
+    function toggleAudio() {
+      var bgm = document.getElementById("bgm");
+      var btn = document.getElementById("btnAudio");
+      if (!bgm) return;
+      if (bgm.paused) {
+        bgm.play().catch(function () {});
+        if (btn) btn.textContent = "🔊";
+      } else {
+        bgm.pause();
+        if (btn) btn.textContent = "🔇";
+      }
+    }
+
+    function abrirCarta() {
+      try {
+        document.getElementById("inicio").style.display = "none";
+        document.getElementById("carta").style.display = "block";
+        var bgm = document.getElementById("bgm");
+        if (bgm) {
+          bgm.volume = 0.65;
+          bgm.play().catch(function () {});
+        }
+        if (!yaAbrio) {
+          yaAbrio = true;
+          idx = 0;
+          document.getElementById("texto").textContent = "";
+          if (timer) clearTimeout(timer);
+          escribirRitmo();
+        }
+      } catch (e) {
+        var c = document.getElementById("carta");
+        if (c) c.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
